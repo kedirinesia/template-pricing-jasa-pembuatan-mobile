@@ -1,0 +1,227 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 6rem;
+}
+
+.bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.bg-glow-1 {
+  background: var(--color-primary);
+  top: -20%;
+  left: -10%;
+}
+
+.bg-glow-2 {
+  background: var(--color-secondary);
+  bottom: -10%;
+  right: -10%;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  margin-bottom: 1.5rem;
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-secondary);
+}
+
+.hero-content p {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.tech-stack-icons {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.75rem;
+  color: var(--color-text-muted);
+}
+
+.stats-row {
+  display: flex;
+  gap: 3rem;
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-lg);
+  width: fit-content;
+}
+
+.stats-row div h3 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--color-white);
+}
+
+.stats-row div span {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Visual / Phone Mockup */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 600px;
+  align-items: center;
+}
+
+.phone-mockup {
+  width: 300px;
+  height: 580px;
+  border: 12px solid #1f2937;
+  border-radius: 40px;
+  background: #000;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 25px;
+  background: #1f2937;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  z-index: 20;
+}
+
+.phone-screen {
+  background: var(--color-bg-light);
+  height: 100%;
+  width: 100%;
+  padding: 3rem 1.5rem;
+  position: relative;
+}
+
+/* Abstract App UI */
+.app-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+.app-avatar { width: 40px; height: 40px; border-radius: 50%; background: #374151; }
+.app-bars { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.bar { width: 40px; height: 6px; background: #374151; border-radius: 4px; }
+.bar.short { width: 25px; margin-left: auto; }
+
+.app-card-lg { width: 100%; height: 140px; border-radius: 16px; margin-bottom: 1rem; }
+.gradient-1 { background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); }
+
+.app-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.app-card-sm { flex: 1; height: 90px; border-radius: 16px; background: #374151; }
+
+.app-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.list-item { width: 100%; height: 50px; border-radius: 12px; background: rgba(55, 65, 81, 0.5); }
+
+.floating-widget {
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  right: 10%;
+  padding: 1rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  background: rgba(17, 24, 39, 0.85); /* Slightly darker */
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Floating Cards */
+.float-card {
+  position: absolute;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 200px;
+  z-index: 15;
+  background: rgba(3, 7, 18, 0.85);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card-1 {
+  top: 20%;
+  left: -40px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.card-2 {
+  bottom: 25%;
+  right: -30px;
+  animation: float 6s ease-in-out infinite 1s;
+}
+
+.icon-apple { color: #fff; font-size: 2rem; }
+.icon-android { color: #3ddc84; font-size: 2rem; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@media (max-width: 968px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    margin-top: 0;
+  }
+  
+  .phone-mockup {
+    height: 500px;
+  }
+}

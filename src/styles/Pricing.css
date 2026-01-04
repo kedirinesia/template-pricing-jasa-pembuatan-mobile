@@ -1,0 +1,101 @@
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: center; /* Center to allow highlighting */
+}
+
+.pricing-card {
+  padding: 3rem;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  background: rgba(17, 24, 39, 0.8);
+}
+
+.pricing-card.highlight {
+  background: var(--gradient-card);
+  border: 1px solid var(--color-primary);
+  transform: scale(1.05); /* Pro is slightly bigger */
+  z-index: 10;
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-tech);
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.pricing-card h3 {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+}
+
+.pricing-card .price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.pricing-card .desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.features-list {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 2.5rem;
+}
+
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.icon-check {
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.pricing-card .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 968px) {
+  .pricing-card.highlight {
+    transform: none;
+  }
+}
